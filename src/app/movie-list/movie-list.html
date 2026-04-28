@@ -1,0 +1,52 @@
+<header class="header-hero">
+    <div class="container header-inner">
+        <div class="header-top">
+            <div></div>
+            <div class="page-name">FrameContext</div>
+        </div>
+        <div class="header-content">
+            <h1>The Super Mario Galaxy Movie</h1>
+            <p>Mario y Luigi se ven lanzados al vacío profundo, donde son rescatados por Rosalina (Estela) y su familia de Destellos (Lumas). A bordo del Observatorio del Cometa, Mario deberá viajar por diversas galaxias con gravedad distorsionada para recuperar las Maxiestrellas, restaurar el poder del observatorio y detener a Bowser antes de que provoque el colapso de la realidad misma.</p>
+            <div class="search-bar">
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><img src="/img/lupa.png" alt="Buscar"></span>
+                    </div>
+                    <input type="text" class="form-control" placeholder="Buscar película..." aria-label="Buscar" [(ngModel)]="searchQuery" (input)="onSearch()">
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<div class="container movies-section">
+    <section id="latest-movies">
+        <h2>{{ title }}</h2>
+        <div id="filters" class="mb-4 d-flex flex-wrap">
+            <select class="form-control mr-2 mb-2" [(ngModel)]="chronoFilter" (change)="applyFilters()">
+                <option value="">Orden Cronológico</option>
+                <option value="newest">Más nueva</option>
+                <option value="oldest">Más antigua</option>
+            </select>
+            <select class="form-control mr-2 mb-2" [(ngModel)]="genreFilter" (change)="applyFilters()">
+                <option value="">Todos los Géneros</option>
+                <option *ngFor="let genre of genres" [value]="genre">{{ genre }}</option>
+            </select>
+            <button class="btn btn-primary mr-2 mb-2" (click)="sortByRating()">Ordenar por Calificación</button>
+            <button class="btn btn-primary mr-2 mb-2" (click)="sortByDuration()">Ordenar por Duración</button>
+        </div>
+        <div class="row">
+            <div class="col-md-4 col-sm-6 col-12" *ngFor="let movie of filteredMovies">
+                <div class="card" (click)="goToDetail(movie.title)">
+                    <img [src]="movie.image" class="card-img-top" [alt]="movie.title">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ movie.title }}</h5>
+                        <p class="card-text">{{ movie.genre }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="text-center my-4">
+        <p>&copy; 2026 Reseñas de Películas</p>
+    </footer>
+</div>
